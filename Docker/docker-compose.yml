@@ -1,0 +1,93 @@
+version: "3.8"
+
+services:
+  # -------------------------
+  # Cube API
+  # -------------------------
+  cube_api:
+    image:  cubejs/cube:latest
+    container_name: cube_api
+    ports:
+      - "4000:4000"
+    environment:
+      # Cube core
+      CUBEJS_API_SECRET: supersecret
+      CUBEJS_DEV_MODE: "true"
+
+      # External source (示意)
+      # 你可以換成 REST / DuckDB / Postgres
+      CUBEJS_DB_TYPE: clickhouse
+      CUBEJS_DB_HOST: localhost
+      CUBEJS_DB_PORT: 8123
+      CUBEJS_DB_NAME: default
+      CUBEJS_DB_USER: root
+      CUBEJS_DB_PASS: password123
+
+      # Disable embedded Cube Store
+      CUBEJS_CUBESTORE_HOST: cubestore
+      CUBEJS_CUBESTORE_PORT: 3030
+      
+
+    depends_on:
+      - cubestore
+    volumes:
+      - cube/conf/model:/cube/conf/model
+      - cube/conf/cube.js:/cube/conf/cube.js
+
+      
+
+  # -------------------------
+  # Refresh Worker
+  # -------------------------
+  cube_refresh_worker:
+    image:  cubejs/cube:latest
+    container_name: cube_refresh_worker
+    environment:
+      CUBEJS_API_SECRET: supersecret
+      CUBEJS_DEV_MODE: "true"
+
+      # Same source config
+      CUBEJS_DB_TYPE: clickhouse
+      CUBEJS_DB_HOST: localhost
+      CUBEJS_DB_PORT: 8123
+      CUBEJS_DB_NAME: default
+      CUBEJS_DB_USER: root
+      CUBEJS_DB_PASS: password123
+
+      # Use external Cube Store
+      CUBEJS_CUBESTORE_HOST: cubestore
+      CUBEJS_CUBESTORE_PORT: 3030
+
+      # Mark as refresh worker
+      CUBEJS_REFRESH_WORKER: "true"
+    
+    depends_on:
+      - cubestore
+    volumes:
+      - cube/conf/model:/cube/conf/model
+      - cube/conf/cube.js:/cube/conf/cube.js
+  
+  # -------------------------
+  # Cube Store (single worker)
+  # -------------------------
+  cubestore:
+    image:  cubejs/cubestore:latest
+    container_name: cubestore
+    environment:
+      # Run as worker (no router)
+      CUBESTORE_WORKERS: 1
+      CUBESTORE_REMOTE_DIR: "/cube/data"
+
+      
+      # # S3 backend (MinIO)
+      # CUBESTORE_MINIO_BUCKET: cubestore
+      # CUBESTORE_MINIO_REGION: us-east-1
+      # CUBESTORE_MINIO_SERVER_ENDPOINT: localhost
+      # CUBESTORE_MINIO_ACCESS_KEY_ID: 'XXXXXXXXXXXXXXXXX'
+      # CUBESTORE_MINIO_SECRET_ACCESS_KEY: 'XXXXXXXXXXXXXXXXXXXXXXX'
+      # CUBESTORE_ENABLE_REMOTE_METASTORE: "true"
+      # CUBESTORE_REMOTE_FS_TYPE: "minio"
+      # CUBESTORE_REMOTE_FS_CONSISTENCY_MODE: "strong"
+    volumes:
+      - cube/cubestore/data:/cube/data
+      

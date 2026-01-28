@@ -1,0 +1,58 @@
+cubes:
+  - name: supplier
+    sql_table: supplier
+    
+    joins:
+      - name: nation
+        sql: "{CUBE}.s_nationkey = {nation}.n_nationkey"
+        relationship: many_to_one
+
+    dimensions:
+      - name: s_suppkey
+        sql: s_suppkey
+        type: number
+        primary_key: true
+
+      - name: s_name
+        sql: s_name
+        type: string
+
+      - name: s_address
+        sql: s_address
+        type: string
+
+      - name: s_nationkey
+        sql: s_nationkey
+        type: number
+
+      - name: s_phone
+        sql: s_phone
+        type: string
+
+      - name: s_acctbal
+        sql: s_acctbal
+        type: number
+
+      - name: s_comment
+        sql: s_comment
+        type: string
+
+    measures:
+      - name: count
+        type: count
+
+      - name: total_account_balance
+        sql: s_acctbal
+        type: sum
+
+      - name: avg_account_balance
+        sql: s_acctbal
+        type: avg
+
+      - name: max_account_balance
+        sql: s_acctbal
+        type: max
+
+      - name: min_account_balance
+        sql: s_acctbal
+        type: min

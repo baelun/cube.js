@@ -1,0 +1,62 @@
+cubes:
+  - name: customer
+    sql_table: customer
+    
+    joins:
+      - name: nation
+        sql: "{CUBE}.c_nationkey = {nation}.n_nationkey"
+        relationship: many_to_one
+
+    dimensions:
+      - name: c_custkey
+        sql: c_custkey
+        type: number
+        primary_key: true
+
+      - name: c_name
+        sql: c_name
+        type: string
+
+      - name: c_address
+        sql: c_address
+        type: string
+
+      - name: c_nationkey
+        sql: c_nationkey
+        type: number
+
+      - name: c_phone
+        sql: c_phone
+        type: string
+
+      - name: c_acctbal
+        sql: c_acctbal
+        type: number
+
+      - name: c_mktsegment
+        sql: c_mktsegment
+        type: string
+
+      - name: c_comment
+        sql: c_comment
+        type: string
+
+    measures:
+      - name: count
+        type: count
+
+      - name: total_account_balance
+        sql: c_acctbal
+        type: sum
+
+      - name: avg_account_balance
+        sql: c_acctbal
+        type: avg
+
+      - name: max_account_balance
+        sql: c_acctbal
+        type: max
+
+      - name: min_account_balance
+        sql: c_acctbal
+        type: min

@@ -1,0 +1,69 @@
+cubes:
+  - name: part
+    sql_table: part
+
+    dimensions:
+      - name: p_partkey
+        sql: p_partkey
+        type: number
+        primary_key: true
+
+      - name: p_name
+        sql: p_name
+        type: string
+
+      - name: p_mfgr
+        sql: p_mfgr
+        type: string
+
+      - name: p_brand
+        sql: p_brand
+        type: string
+
+      - name: p_type
+        sql: p_type
+        type: string
+
+      - name: p_size
+        sql: p_size
+        type: number
+
+      - name: p_container
+        sql: p_container
+        type: string
+
+      - name: p_retailprice
+        sql: p_retailprice
+        type: number
+
+      - name: p_comment
+        sql: p_comment
+        type: string
+
+    measures:
+      - name: count
+        type: count
+
+      - name: avg_retail_price
+        sql: p_retailprice
+        type: avg
+
+      - name: max_retail_price
+        sql: p_retailprice
+        type: max
+
+      - name: min_retail_price
+        sql: p_retailprice
+        type: min
+
+      - name: avg_size
+        sql: p_size
+        type: avg
+
+      - name: unique_brands
+        sql: p_brand
+        type: count_distinct
+
+      - name: unique_types
+        sql: p_type
+        type: count_distinct

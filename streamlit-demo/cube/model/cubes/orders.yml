@@ -1,0 +1,70 @@
+cubes:
+  - name: orders
+    sql_table: orders
+    
+    joins:
+      - name: customer
+        sql: "{CUBE}.o_custkey = {customer}.c_custkey"
+        relationship: many_to_one
+
+    dimensions:
+      - name: o_orderkey
+        sql: o_orderkey
+        type: number
+        primary_key: true
+
+      - name: o_custkey
+        sql: o_custkey
+        type: number
+
+      - name: o_orderstatus
+        sql: o_orderstatus
+        type: string
+
+      - name: o_totalprice
+        sql: o_totalprice
+        type: number
+
+      - name: o_orderdate
+        sql: o_orderdate
+        type: time
+
+      - name: o_orderpriority
+        sql: o_orderpriority
+        type: string
+
+      - name: o_clerk
+        sql: o_clerk
+        type: string
+
+      - name: o_shippriority
+        sql: o_shippriority
+        type: number
+
+      - name: o_comment
+        sql: o_comment
+        type: string
+
+    measures:
+      - name: count
+        type: count
+
+      - name: total_price
+        sql: o_totalprice
+        type: sum
+
+      - name: avg_order_price
+        sql: o_totalprice
+        type: avg
+
+      - name: max_order_price
+        sql: o_totalprice
+        type: max
+
+      - name: min_order_price
+        sql: o_totalprice
+        type: min
+
+      - name: unique_customers
+        sql: o_custkey
+        type: count_distinct

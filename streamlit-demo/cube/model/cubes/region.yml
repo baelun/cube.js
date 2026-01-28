@@ -1,0 +1,21 @@
+cubes:
+  - name: region
+    sql_table: region
+
+    dimensions:
+      - name: r_regionkey
+        sql: r_regionkey
+        type: number
+        primary_key: true
+
+      - name: r_name
+        sql: r_name
+        type: string
+
+      - name: r_comment
+        sql: r_comment
+        type: string
+
+    measures:
+      - name: count
+        type: count

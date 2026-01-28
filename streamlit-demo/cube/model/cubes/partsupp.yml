@@ -1,0 +1,59 @@
+cubes:
+  - name: partsupp
+    sql_table: partsupp
+    
+    joins:
+      - name: part
+        sql: "{CUBE}.ps_partkey = {part}.p_partkey"
+        relationship: many_to_one
+      
+      - name: supplier
+        sql: "{CUBE}.ps_suppkey = {supplier}.s_suppkey"
+        relationship: many_to_one
+
+    dimensions:
+      - name: ps_partkey
+        sql: ps_partkey
+        type: number
+        primary_key: true
+
+      - name: ps_suppkey
+        sql: ps_suppkey
+        type: number
+        primary_key: true
+
+      - name: ps_availqty
+        sql: ps_availqty
+        type: number
+
+      - name: ps_supplycost
+        sql: ps_supplycost
+        type: number
+
+      - name: ps_comment
+        sql: ps_comment
+        type: string
+
+    measures:
+      - name: count
+        type: count
+
+      - name: total_available_qty
+        sql: ps_availqty
+        type: sum
+
+      - name: avg_available_qty
+        sql: ps_availqty
+        type: avg
+
+      - name: total_supply_cost
+        sql: ps_supplycost
+        type: sum
+
+      - name: avg_supply_cost
+        sql: ps_supplycost
+        type: avg
+
+      - name: total_value
+        sql: "ps_availqty * ps_supplycost"
+        type: sum

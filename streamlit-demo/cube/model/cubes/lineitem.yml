@@ -1,0 +1,119 @@
+cubes:
+  - name: lineitem
+    sql_table: lineitem
+    
+    joins:
+      - name: orders
+        sql: "{CUBE}.l_orderkey = {orders}.o_orderkey"
+        relationship: many_to_one
+      
+      - name: part
+        sql: "{CUBE}.l_partkey = {part}.p_partkey"
+        relationship: many_to_one
+      
+      - name: supplier
+        sql: "{CUBE}.l_suppkey = {supplier}.s_suppkey"
+        relationship: many_to_one
+
+    dimensions:
+      - name: l_orderkey
+        sql: l_orderkey
+        type: number
+        primary_key: true
+
+      - name: l_linenumber
+        sql: l_linenumber
+        type: number
+        primary_key: true
+
+      - name: l_partkey
+        sql: l_partkey
+        type: number
+
+      - name: l_suppkey
+        sql: l_suppkey
+        type: number
+
+      - name: l_quantity
+        sql: l_quantity
+        type: number
+
+      - name: l_extendedprice
+        sql: l_extendedprice
+        type: number
+
+      - name: l_discount
+        sql: l_discount
+        type: number
+
+      - name: l_tax
+        sql: l_tax
+        type: number
+
+      - name: l_returnflag
+        sql: l_returnflag
+        type: string
+
+      - name: l_linestatus
+        sql: l_linestatus
+        type: string
+
+      - name: l_shipdate
+        sql: l_shipdate
+        type: time
+
+      - name: l_commitdate
+        sql: l_commitdate
+        type: time
+
+      - name: l_receiptdate
+        sql: l_receiptdate
+        type: time
+
+      - name: l_shipinstruct
+        sql: l_shipinstruct
+        type: string
+
+      - name: l_shipmode
+        sql: l_shipmode
+        type: string
+
+      - name: l_comment
+        sql: l_comment
+        type: string
+
+    measures:
+      - name: count
+        type: count
+
+      - name: total_quantity
+        sql: l_quantity
+        type: sum
+
+      - name: total_extended_price
+        sql: l_extendedprice
+        type: sum
+
+      - name: avg_price
+        sql: l_extendedprice
+        type: avg
+
+      - name: total_discount
+        sql: l_discount
+        type: sum
+
+      - name: avg_discount
+        sql: l_discount
+        type: avg
+
+      - name: total_tax
+        sql: l_tax
+        type: sum
+
+      - name: revenue
+        sql: "l_extendedprice * (1 - l_discount)"
+        type: sum
+
+      - name: revenue_after_tax
+        sql: "l_extendedprice * (1 - l_discount) * (1 + l_tax)"
+        type: sum
